@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101b2d" />
+    <meta name="description" content="A private, browser-based resume and job description keyword match analyzer." />
+    <title>Rolewise — Resume Match Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Rolewise home">
+          <span class="brand-mark" aria-hidden="true">r</span>
+          <span>rolewise</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#analyzer">Analyzer</a>
+          <a href="#how-it-works">How it works</a>
+        </nav>
+        <span class="privacy-pill"><span class="status-dot"></span> Private by design</span>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT ROLE, IN FOCUS</p>
+            <h1 id="hero-title">Make your next<br /><span>move with clarity.</span></h1>
+            <p class="hero-description">See how your experience lines up with a role, spot the keywords you may have missed, and tailor your application with confidence.</p>
+            <div class="hero-proof">
+              <span class="proof-icon" aria-hidden="true">✦</span>
+              <span>No sign-up. No uploads. Your text stays on this device.</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-spark spark-one">✳</div>
+            <div class="hero-spark spark-two">✦</div>
+            <div class="floating-card card-back"><span class="mini-label">ROLE FIT</span><span class="mini-bars"><i></i><i></i><i></i></span></div>
+            <div class="floating-card card-front"><span class="mini-check">✓</span><div><strong>Experience found</strong><small>Product analytics · 4 signals</small></div></div>
+            <div class="hero-orb"><span>rw</span></div>
+          </div>
+        </section>
+
+        <section class="workspace" id="analyzer" aria-labelledby="analyzer-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE MATCH STUDIO</p>
+              <h2 id="analyzer-title">Bring the role into focus.</h2>
+            </div>
+            <button class="sample-button" id="sample-button" type="button"><span aria-hidden="true">✧</span> Try a sample</button>
+          </div>
+
+          <div class="analyzer-grid">
+            <form class="input-panel" id="match-form">
+              <div class="field-block">
+                <div class="field-heading">
+                  <label for="resume">Your resume</label>
+                  <span class="field-counter" id="resume-count">0 words</span>
+                </div>
+                <p class="field-hint">Paste the experience you want to compare.</p>
+                <textarea id="resume" name="resume" placeholder="Paste your resume text here…" spellcheck="false" required></textarea>
+              </div>
+              <div class="field-divider"><span>compared with</span></div>
+              <div class="field-block">
+                <div class="field-heading">
+                  <label for="job-description">Job description</label>
+                  <span class="field-counter" id="job-count">0 words</span>
+                </div>
+                <p class="field-hint">Add the role you have in mind.</p>
+                <textarea id="job-description" name="job-description" placeholder="Paste the job description here…" spellcheck="false" required></textarea>
+              </div>
+              <div class="form-footer">
+                <span class="local-note"><span aria-hidden="true">⌑</span> Your text is analyzed locally</span>
+                <button class="analyze-button" type="submit">Analyze match <span aria-hidden="true">↗</span></button>
+              </div>
+              <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+            </form>
+
+            <section class="results-panel" aria-labelledby="results-title" aria-live="polite">
+              <div class="results-topline"><span class="result-kicker">YOUR ROLE SNAPSHOT</span><span class="result-icon" aria-hidden="true">◌</span></div>
+              <div class="score-area" id="score-area">
+                <div class="score-ring" id="score-ring" aria-label="No match score yet"><div class="score-inner"><strong id="score-value">—</strong><span>match</span></div></div>
+                <div class="score-copy"><h3 id="results-title">Your result<br />starts here.</h3><p id="score-message">Add both texts to see the overlap and find your next best edits.</p></div>
+              </div>
+              <div class="result-stats" id="result-stats">
+                <div><strong id="matched-count">—</strong><span>shared signals</span></div>
+                <div><strong id="missing-count">—</strong><span>keywords to review</span></div>
+              </div>
+              <div class="keyword-section">
+                <div class="keyword-heading"><h4>Good signals</h4><span class="keyword-caption">Already showing up</span></div>
+                <div class="keyword-list" id="matched-keywords"><span class="empty-chip">Your strengths will appear here</span></div>
+              </div>
+              <div class="keyword-section missing-section">
+                <div class="keyword-heading"><h4>Worth a closer look</h4><span class="keyword-caption">Role language to review</span></div>
+                <div class="keyword-list" id="missing-keywords"><span class="empty-chip">Potential gaps will appear here</span></div>
+              </div>
+              <p class="results-disclaimer">A helpful keyword estimate, not a hiring decision or an ATS score.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+          <div class="how-intro"><p class="eyebrow">A CLEARER WAY FORWARD</p><h2 id="how-title">Less guessing.<br /><span>More intention.</span></h2><p>Use the snapshot as a starting point for a more thoughtful application.</p></div>
+          <div class="steps-grid">
+            <article class="step-card"><span class="step-number">01</span><div class="step-icon icon-paste" aria-hidden="true">▤</div><h3>Bring both texts</h3><p>Add your resume and a job description. You can use the sample to explore the tool first.</p></article>
+            <article class="step-card"><span class="step-number">02</span><div class="step-icon icon-compare" aria-hidden="true">⟷</div><h3>See the overlap</h3><p>Role keywords are compared with your experience to give you a simple, readable snapshot.</p></article>
+            <article class="step-card"><span class="step-number">03</span><div class="step-icon icon-edit" aria-hidden="true">✎</div><h3>Choose your edits</h3><p>Review the missing terms and add them only where they accurately reflect your work.</p></article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">r</span><span>rolewise</span></a><span>Made for thoughtful next steps.</span><a href="#analyzer">Back to analyzer ↑</a></footer>
+    </div>
+  </body>
+</html>
